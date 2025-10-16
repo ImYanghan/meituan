@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI项目成果展示与使用指南</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #f8f8f8;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .poster-container {
+            width: 720px;
+            min-height: 960px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #fff8e1 0%, #ffffff 100%);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 209, 0, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 30%, rgba(255, 209, 0, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 50% 70%, rgba(255, 209, 0, 0.1) 0%, transparent 20%),
+                linear-gradient(45deg, rgba(255, 209, 0, 0.05) 25%, transparent 25%, transparent 50%, rgba(255, 209, 0, 0.05) 50%, rgba(255, 209, 0, 0.05) 75%, transparent 75%, transparent);
+            background-size: 600px 600px, 400px 400px, 500px 500px, 20px 20px;
+            z-index: 0;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #FFD100 0%, #FFC107 100%);
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 5px 15px rgba(255, 209, 0, 0.3);
+        }
+        
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 1px, transparent 1px);
+            background-size: 20px 20px;
+            transform: rotate(45deg);
+            z-index: 0;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header h1 {
+            font-size: 52px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+        
+        .header h2 {
+            font-size: 28px;
+            font-weight: 500;
+            color: #333;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .intro-section {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .intro-section h3 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .intro-content {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+        
+        .highlight {
+            background: linear-gradient(transparent 60%, rgba(255, 209, 0, 0.3) 40%);
+            padding: 0 4px;
+            font-weight: 500;
+        }
+        
+        .project-section {
+            margin-bottom: 30px;
+        }
+        
+        .project-card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .project-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .project-icon {
+            width: 60px;
+            height: 60px;
+            background-color: #FFD100;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 36px;
+            color: #333;
+        }
+        
+        .project-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .project-content {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .project-content h4 {
+            font-size: 18px;
+            color: #333;
+            margin: 15px 0 10px;
+        }
+        
+        .project-content ul {
+            padding-left: 25px;
+            margin-bottom: 15px;
+        }
+        
+        .project-content li {
+            margin-bottom: 8px;
+        }
+        
+        .tool-section {
+            margin-top: 20px;
+        }
+        
+        .tool-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .tool-button {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(135deg, #FFD100 0%, #FFC107 100%);
+            border-radius: 15px;
+            padding: 20px;
+            text-decoration: none;
+            color: #333;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 209, 0, 0.2);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tool-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 209, 0, 0.3);
+        }
+        
+        .tool-button:active {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(255, 209, 0, 0.3);
+        }
+        
+        .tool-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        
+        .tool-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+        
+        .tool-desc {
+            font-size: 14px;
+            text-align: center;
+            opacity: 0.9;
+        }
+        
+        .tool-button::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .tool-button:hover::after {
+            transform: translateX(0);
+        }
+        
+        .coming-soon-button {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(135deg, #FFD100 0%, #FFC107 100%);
+            border-radius: 15px;
+            padding: 20px;
+            text-decoration: none;
+            color: #333;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 209, 0, 0.2);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 2px dashed rgba(255, 255, 255, 0.6);
+        }
+        
+        .coming-soon-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 209, 0, 0.3);
+        }
+        
+        .coming-soon-button:active {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(255, 209, 0, 0.3);
+        }
+        
+        .coming-soon-badge {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            background-color: #FF5722;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        .coming-soon-date {
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .coming-soon-date .material-icons {
+            font-size: 16px;
+            margin-right: 4px;
+        }
+        
+        .best-practices {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .best-practices h3 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .practice-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .practice-card {
+            background-color: #f9f9f9;
+            border-radius: 15px;
+            padding: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 4px solid #FFD100;
+        }
+        
+        .practice-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .practice-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .practice-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #FFD100 0%, #FFC107 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 28px;
+            color: #333;
+        }
+        
+        .practice-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .practice-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .practice-section {
+            margin-bottom: 15px;
+        }
+        
+        .practice-section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .practice-section-title .material-icons {
+            font-size: 18px;
+            margin-right: 8px;
+            color: #FFD100;
+        }
+        
+        .practice-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .practice-list li {
+            margin-bottom: 10px;
+            padding-left: 26px;
+            position: relative;
+        }
+        
+        .practice-list li::before {
+            content: "•";
+            color: #FFD100;
+            font-weight: bold;
+            position: absolute;
+            left: 10px;
+        }
+        
+        .practice-list li strong {
+            color: #333;
+        }
+        
+        .practice-scenario {
+            background-color: #FFF8E1;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 10px;
+            border-left: 3px solid #FFD100;
+        }
+        
+        .scenario-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .scenario-title .material-icons {
+            font-size: 16px;
+            margin-right: 5px;
+            color: #FFD100;
+        }
+        
+        .scenario-content {
+            font-size: 14px;
+            color: #555;
+        }
+        
+        .scenario-content strong {
+            color: #333;
+        }
+        
+        .call-to-action {
+            background: linear-gradient(135deg, #FFD100 0%, #FFC107 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(255, 209, 0, 0.3);
+        }
+        
+        .call-to-action h3 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .call-to-action p {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .contact-info {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .contact-info h3 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .qr-placeholder {
+            width: 150px;
+            height: 150px;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 48px;
+        }
+    </style>
+</head>
+<body>
+    <div class="poster-container">
+        <div class="bg-pattern"></div>
+        
+        <!-- 顶部横幅 -->
+        <header class="header">
+            <div class="header-content">
+                <h1>AI项目成果展示</h1>
+                <h2>智能升级，让工作更高效！</h2>
+            </div>
+        </header>
+        
+        <div class="content">
+            <!-- 引言部分 -->
+            <section class="intro-section">
+                <h3>AI赋能，驱动业务智能化</h3>
+                <div class="intro-content">
+                    <p>为驱动业务迈向智能化，我们已围绕三大方向落地了一系列AI应用：</p>
+                    <p>在<span class="highlight">运营提效</span>方面，我们通过"负反馈AI分析"自动识别关键问题，通过"商品信息校验"厘清库存脉络，将人力从重复劳动中释放出来；</p>
+                    <p>在<span class="highlight">业务赋能</span>方面，"业务大师"与"酒类导购AI"以对话机器人形式，为内部协作与外部用户提供7×24小时的专业支持，提升决策效率与用户体验；</p>
+                    <p>在<span class="highlight">内容创意</span>方面，我们正基于"私域运营构想"与"鲜花UGC打样"，探索AI在社群互动与视觉生成中的潜能，以智能内容激发业务增长新可能。</p>
+                </div>
+            </section>
+            
+            <!-- 项目展示部分 -->
+            <section class="project-section">
+                <!-- 项目1：负反馈AI智能分析 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-icon">📊</div>
+                        <h3 class="project-title">负反馈AI智能分析</h3>
+                    </div>
+                    <div class="project-content">
+                        <h4>我们解决了什么？</h4>
+                        <ul>
+                            <li>告别"人拉数据"：改变了过去需人工处理底表数据的繁琐流程，现在直接上传文件即可自动分析。</li>
+                            <li>告别"维度僵化"：业务关心的分析维度可在后台灵活配置与修改，无需等待开发，实现"随需而变"。</li>
+                            <li>告别"视野局限"：轻松实现长期趋势对比（如每周/每日负反馈变化），洞察问题脉络，而非只看单点数据。</li>
+                        </ul>
+                        
+                        <h4>我们的独特优势</h4>
+                        <ul>
+                            <li>高度灵活：底层数据已结构化存储，拓展新分析维度易如反掌。</li>
+                            <li>普适性强：只要业务组有明确的分析指标（IO），无论是酒水的"信任度"还是鲜花的"中差评"，都能快速适配，成为专属分析工具。</li>
+                        </ul>
+                        
+                        <div class="tool-section">
+                            <div class="tool-buttons">
+                                <a href="https://review-ai-insight.mynocode.host/" target="_blank" class="tool-button">
+                                    <div class="tool-icon">🍷</div>
+                                    <div class="tool-title">酒水负反馈AI分析</div>
+                                    <div class="tool-desc">智能分析酒水类差评，快速定位问题</div>
+                                </a>
+                                <a href="https://blossom-analysis-hub.mynocode.host/" target="_blank" class="tool-button">
+                                    <div class="tool-icon">🌸</div>
+                                    <div class="tool-title">鲜花中差评论AI分析</div>
+                                    <div class="tool-desc">分析鲜花类中差评，提升服务质量</div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 项目2：商品信息智能校验 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-icon">✅</div>
+                        <h3 class="project-title">商品信息智能校验</h3>
+                    </div>
+                    <div class="project-content">
+                        <h4>我们解决了什么业务头疼事？</h4>
+                        <ul>
+                            <li>"同一商品（如500ml茅台），因商家自定义名称（含/不含"单支/双支"），导致无法统计真实库存。"</li>
+                            <li>AI方案：导入全量商品数据，AI智能识别名称变体，自动归并为"单支装"、"双支装"等标准品。一键摸清"双支装茅台"究竟有多少商家在售、库存多少，实现精准的库存深度管理。</li>
+                            <li>"商家为蹭流量"作弊"，将iPhone错挂"安卓"类目，污染搜索、影响体验。"</li>
+                            <li>AI方案：预设规则（如"品牌-操作系统"匹配），AI批量扫描全库商品，精准抓出属性错挂的违规清单。从"人肉发现"到"系统定期筛查"，维护平台公平与秩序。</li>
+                        </ul>
+                        
+                        <div class="tool-section">
+                            <div class="tool-buttons">
+                                <a href="https://data-cleanse-toolbox.mynocode.host/" target="_blank" class="tool-button">
+                                    <div class="tool-icon">🔍</div>
+                                    <div class="tool-title">商品信息智能校验</div>
+                                    <div class="tool-desc">智能校验商品信息，精准管理库存</div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 项目3：业务大师 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-icon">🤖</div>
+                        <h3 class="project-title">业务大师：洞见深刻的团队智慧伙伴</h3>
+                    </div>
+                    <div class="project-content">
+                        <h4>我们已实现什么？</h4>
+                        <ul>
+                            <li>双模型驱动：提供Google版（应答质量更优）与美团自研Longcat版（安全可控）两个版本，满足不同场景的问答与创意激发需求。</li>
+                            <li>个性化交互：初期基于南哥的文档与思维习惯进行训练，能模拟其语言风格，提供高度拟真的业务对话。</li>
+                            <li>简易的访问方式：基于公司现有聊天框架搭建，无需复杂注册，开箱即用。</li>
+                        </ul>
+                        
+                        <h4>我们正在进化什么？</h4>
+                        <ul>
+                            <li>从"个人"到"集体"：正持续注入花果休食各业务线的核心文档，使其答案不再依赖于单一视角，而是融合全团队的智慧结晶。</li>
+                            <li>从"通用"到"精准"：未来能自动识别提问者所属业务线，对同一问题（如"探索仓"）给出符合酒饮或食材业务逻辑的倾向性答案。</li>
+                            <li>从"应答"到"洞察"：通过分析后台聊天记录，定期生成团队最关切问题报告，反向洞察业务焦点与盲区，赋能管理者决策。</li>
+                        </ul>
+                        
+                        <div class="tool-section">
+                            <div class="tool-buttons">
+                                <a href="https://friday.sankuai.com/app/chat/MTk1MDAzNzkyMjY3ODgzNzI2NQ%3D%3D" target="_blank" class="tool-button">
+                                    <div class="tool-icon">🧠</div>
+                                    <div class="tool-title">谷歌模型_Gemini版</div>
+                                    <div class="tool-desc">规避敏感话题，应答质量更优</div>
+                                </a>
+                                <a href="https://friday.sankuai.com/app/chat/MTk0OTY2OTk4NzE2MTgwMDc5NA%3D%3D" target="_blank" class="tool-button">
+                                    <div class="tool-icon">🤖</div>
+                                    <div class="tool-title">美团自研模型_Longcat版</div>
+                                    <div class="tool-desc">安全可控，内部专用</div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 项目4：7x24小时智能酒水顾问 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-icon">🍷</div>
+                        <h3 class="project-title">7x24小时智能酒水顾问</h3>
+                    </div>
+                    <div class="project-content">
+                        <h4>我们已构建的能力</h4>
+                        <ul>
+                            <li>专业问答：即时解答各类酒水知识、品牌、口味等问题。</li>
+                            <li>场景化推荐：根据"朋友聚餐"、"浪漫约会"等具体场景，提供专业的酒水搭配方案。</li>
+                            <li>智能引导：在用户不知如何提问时，主动引导，帮助其清晰表达需求。</li>
+                            <li>话题聚焦：有效将无关闲聊引导回酒水主题，确保服务专业性与效率。</li>
+                        </ul>
+                        
+                        <h4>我们的优势与验证</h4>
+                        <ul>
+                            <li>全时服务：打破人工导购的时间限制，实现7x24小时即时响应。</li>
+                            <li>模型选型：经过对比测试，豆包模型在应答质量上表现更优，为后续效果打下基础。</li>
+                        </ul>
+                        
+                        <h4>当前挑战与战略转向</h4>
+                        <ul>
+                            <li>能力"被困在Demo中"，缺乏真实用户和数据反馈。</li>
+                            <li>核心战略：优先将能力部署至微信群、公众号机器人等私域场景，这里需求更迫切，落地更快。</li>
+                            <li>寻求内合：与公司内产研团队合作，探索将我们垂直专业的模型能力赋能给更前台的业务场景。</li>
+                        </ul>
+                        
+                        <div class="tool-section">
+                            <div class="tool-buttons">
+                                <a href="https://www.coze.cn/store/agent/7545324827780071433?bot_id=true" target="_blank" class="tool-button">
+                                    <div class="tool-icon">🍷</div>
+                                    <div class="tool-title">7x24小时智能酒水顾问</div>
+                                    <div class="tool-desc">专业酒水知识问答，场景化推荐方案</div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 项目5：市场热点发现引擎 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-icon">📈</div>
+                        <h3 class="project-title">市场热点发现引擎</h3>
+                    </div>
+                    <div class="project-content">
+                        <h4>我们如何解决问题？</h4>
+                        <ul>
+                            <li>多源数据采集：初期通过爬虫技术，聚焦"家庭烹饪"、"自制食品"等垂直板块，采集小红书、抖音等内容平台的实时热门帖子。</li>
+                            <li>AI分析与提炼：利用AI模型对海量非结构化内容进行聚类、summarization与情感分析，自动提炼出当前的热点话题、新兴商品与用户偏好。</li>
+                            <li>从报告到看板：从初期的静态分析报告，正演进为类似"抖音热点榜"的可视化数据看板，呈现"搜索热度"、"近期上升趋势"等关键指标，支持交互查询。</li>
+                        </ul>
+                        
+                        <h4>当前卡点与解决方案</h4>
+                        <ul>
+                            <li>卡点：主流平台（小红书、抖音）反爬机制严格，数据获取难度大。</li>
+                            <li>解决方案：采用数据采购（如平台官方广告工具、蝉妈妈等第三方数据服务）与技术爬虫相结合的方式，确保数据源的稳定与丰富。</li>
+                        </ul>
+                        
+                        <h4>未来价值</h4>
+                        <ul>
+                            <li>这将不仅是食材组的工具，更可成为花果鲜食酒各业务组通用的市场洞察武器，实现选品从"凭经验"到"看数据"的科学决策转变。</li>
+                        </ul>
+                        
+                        <div class="tool-section">
+                            <div class="tool-buttons">
+                                <div class="coming-soon-button">
+                                    <div class="tool-icon">📈</div>
+                                    <div class="tool-title">市场热点发现引擎</div>
+                                    <div class="tool-desc">洞察市场趋势，发现热门商品</div>
+                                    <div class="coming-soon-date">
+                                        <i class="material-icons">schedule</i>预计10月底上线
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 最佳实践 -->
+            <section class="best-practices">
+                <h3>最佳实践</h3>
+                
+                <div class="practice-cards">
+                    <!-- 7x24小时智能酒水顾问 -->
+                    <div class="practice-card">
+                        <div class="practice-header">
+                            <div class="practice-icon">🍷</div>
+                            <div class="practice-title">7x24小时智能酒水顾问</div>
+                        </div>
+                        <div class="practice-content">
+                            <div class="practice-section">
+                                <div class="practice-section-title">
+                                    <i class="material-icons">menu_book</i>使用方法说明
+                                </div>
+                                <ul class="practice-list">
+                                    <li><strong>专业问答功能</strong>：用户可直接提问各类酒水知识、品牌、口味等问题</li>
+                                    <li><strong>场景化推荐服务</strong>：根据用户提供的具体场景，AI顾问会推荐相应的酒水搭配方案</li>
+                                    <li><strong>智能引导功能</strong>：当用户不知如何提问时，AI顾问会主动引导，帮助用户清晰表达需求</li>
+                                    <li><strong>话题聚焦管理</strong>：在用户进行闲聊时，AI顾问会有效引导话题回酒水主题</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="practice-section">
+                                <div class="practice-section-title">
+                                    <i class="material-icons">cases</i>使用场景实例
+                                </div>
+                                <div class="practice-scenario">
+                                    <div class="scenario-title">
+                                        <i class="material-icons">business</i>商务宴请咨询
+                                    </div>
+                                    <div class="scenario-content">
+                                        <strong>用户提问</strong>："下周有商务宴请，需要推荐一些适合正式场合的白酒"<br>
+                                        <strong>AI顾问回答</strong>：推荐茅台、五粮液等高端白酒，并提供搭配建议
+                                    </div>
+                                </div>
+                                
+                                <div class="practice-scenario">
+                                    <div class="scenario-title">
+                                        <i class="material-icons">favorite</i>约会场景推荐
+                                    </div>
+                                    <div class="scenario-content">
+                                        <strong>用户提问</strong>："和女朋友约会，想选一款红酒，有什么推荐吗？"<br>
+                                        <strong>AI顾问回答</strong>：根据约会场景推荐口感柔和的红酒，并提供品牌建议
+                                    </div>
+                                </div>
+                                
+                                <div class="practice-scenario">
+                                    <div class="scenario-title">
+                                        <i class="material-icons">help</i>知识问答
+                                    </div>
+                                    <div class="scenario-content">
+                                        <strong>用户提问</strong>："飞天茅台和普通茅台有什么区别？"<br>
+                                        <strong>AI顾问回答</strong>：详细解释两款产品的区别，包括包装、口感、价格等方面
+                                    </div>
+                                </div>
+                                
+                                <div class="practice-scenario">
+                                    <div class="scenario-title">
+                                        <i class="material-icons">chat</i>闲聊引导
+                                    </div>
+                                    <div class="scenario-content">
+                                        <strong>用户闲聊</strong>："今天天气不错"<br>
+                                        <strong>AI顾问回答</strong>："是的，好天气适合小酌一杯。您想了解什么酒水知识吗？"
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 负反馈AI分析 -->
+                    <div class="practice-card">
+                        <div class="practice-header">
+                            <div class="practice-icon">📊</div>
+                            <div class="practice-title">负反馈AI智能分析</div>
+                        </div>
+                        <div class="practice-content">
+                            <div class="practice-section">
+                                <div class="practice-section-title">
+                                    <i class="material-icons">menu_book</i>使用方法说明
+                                </div>
+                                <ul class="practice-list">
+                                    <li><strong>数据上传功能</strong>：支持上传Excel文件，批量处理差评数据</li>
+                                    <li><strong>配置分析参数</strong>：可配置批处理大小、最大并行数、RPM限制</li>
+                                    <li><strong>分类规则设置</strong>：支持三级分类体系，可自定义分类规则</li>
+                                    <li><strong>结果查看与下载</strong>：提供分析明细表、统计汇总表、图表统计表</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="practice-section">
+                                <div class="practice-section-title">
+                                    <i class="material-icons">cases</i>使用场景实例
+                                </div>
+                                <div class="practice-scenario">
+                                    <div class="scenario-title">
+                                        <i class="material-icons">bar_chart</i>酒水差评分析
+                                    </div>
+                                    <div class="scenario-content">
+                                        <strong>操作流程</strong>：上传Excel文件 → 配置参数 → 执行分析<br>
+                                        <strong>分析结果</strong>：总记录数37条，成功处理37条（100%），负反馈类78.4%，非负反馈类21.6%
+                                    </div>
+                                </div>
+                                
+                                <div class="practice-scenario">
+                                    <div class="scenario-title">
+                                        <i class="material-icons">local_florist</i>鲜花差评分析
+                                    </div>
+                                    <div class="scenario-content">
+                                        <strong>操作流程</strong>：上传Excel文件 → 配置参数 → 执行分析<br>
+                                        <strong>分析结果</strong>：识别出鲜花质量问题、配送延迟等主要问题，提供改进建议
+                                    </div>
+                                </div>
+                                
+                                <div class="practice-scenario">
+                                    <div class="scenario-title">
+                                        <i class="material-icons">assessment</i>多品类综合分析
+                                    </div>
+                                    <div class="scenario-content">
+                                        <strong>操作流程</strong>：上传多品类差评数据 → 配置参数 → 执行分析<br>
+                                        <strong>分析结果</strong>：生成跨品类对比分析报告，识别共性问题，提供整体改进策略
+                                    </div>
+                                </div>
+                                
+                                <div class="practice-scenario">
+                                    <div class="scenario-title">
+                                        <i class="material-icons">update</i>定期监控分析
+                                    </div>
+                                    <div class="scenario-content">
+                                        <strong>操作流程</strong>：定期上传最新差评数据 → 使用相同配置对比分析<br>
+                                        <strong>分析结果</strong>：追踪问题改善情况，及时发现新的问题趋势
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 呼吁行动部分 -->
+            <section class="call-to-action">
+                <h3>立即使用，共创智能未来！</h3>
+                <p>这些工具已经过验证，能为你节省时间、提升工作质量。</p>
+                <p>如果你有数据看板需求或其他AI应用想法，欢迎联系我们！</p>
+                <p>合作机制：提交需求→AI项目组评估→快速开发→上线使用。</p>
+            </section>
+            
+            <!-- 底部联系信息 -->
+            <section class="contact-info">
+                <h3>扫描二维码加入AI项目群</h3>
+                <div class="qr-placeholder">📱</div>
+            </section>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 处理所有工具按钮的点击事件
+            const allToolButtons = document.querySelectorAll('.tool-button, .coming-soon-button');
+            
+            allToolButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    // 阻止默认行为
+                    e.preventDefault();
+                    
+                    // 获取链接地址
+                    const href = this.getAttribute('href');
+                    
+                    // 如果链接存在且不是#，则在新标签页打开
+                    if (href && href !== '#') {
+                        window.open(href, '_blank', 'noopener,noreferrer');
+                    } else {
+                        // 如果是即将上线的按钮，显示提示信息
+                        const title = this.querySelector('.tool-title').textContent;
+                        alert(`${title} 即将上线，敬请期待！\n预计10月底上线测试应用`);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
